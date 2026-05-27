@@ -1,0 +1,67 @@
+{
+  "sample_id": "SAMPLE",
+  "timestamp": "2026-05-04T13:16:52",
+  "sample_dir": "C:\\Users\\Admin\\Documents\\Claude\\Projects\\Курсовая Fe₃O₄ ИТМО 2026 (1)\\SAMPLE",
+  "input_files_sha256": {},
+  "model_versions": {
+    "M0": "M0_v1_2026-04-27",
+    "M1": "M1_v1_2026-04-27",
+    "M2_FULL": "M2_v1_2026-04-26",
+    "M2_STRICT": "M2_v1_2026-04-26",
+    "M3": "M3_v2_2026-04-28"
+  },
+  "modules": {
+    "M0": {
+      "module": "M0",
+      "available": false,
+      "prediction": null,
+      "confidence": null,
+      "flags": [],
+      "raw_metrics": {},
+      "error": null,
+      "model_version": null
+    },
+    "M1": {
+      "module": "M1",
+      "available": false,
+      "prediction": null,
+      "confidence": null,
+      "flags": [],
+      "raw_metrics": {},
+      "error": null,
+      "model_version": null
+    },
+    "M2": {
+      "module": "M2",
+      "available": false,
+      "prediction": null,
+      "confidence": null,
+      "flags": [],
+      "raw_metrics": {},
+      "error": null,
+      "model_version": null
+    },
+    "M3": {
+      "module": "M3",
+      "available": false,
+      "prediction": null,
+      "confidence": null,
+      "flags": [],
+      "raw_metrics": {},
+      "error": null,
+      "model_version": null
+    }
+  },
+  "verdict": {
+    "verdict": "WARN",
+    "votes_is_magnetite": {},
+    "n_modules_available": 0,
+    "n_yes": 0,
+    "n_no": 0,
+    "hard_fails": [],
+    "warnings": []
+  },
+  "recommendations": [
+    "Рекомендуется дополнительная верификация недостающими методами (0/4 модулей пока подтверждают)."
+  ]
+}

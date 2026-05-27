@@ -1,0 +1,105 @@
+{
+  "config": {
+    "n_folds": 5,
+    "use_smote": true,
+    "high_card_threshold": 30,
+    "nano_size_limit_nm": 1000.0,
+    "n_samples": 765,
+    "n_magnetite": 33,
+    "n_groups": 171
+  },
+  "classification": {
+    "RandomForest": {
+      "macro_F1_mean": 0.6322972555104336,
+      "macro_F1_std": 0.18256495390439542,
+      "recall_pos_mean": 0.21944444444444447,
+      "recall_pos_std": 0.31093745153234936,
+      "recall_neg_mean": 0.9949999999999999,
+      "roc_auc_mean": 0.9024952602992415,
+      "accuracy_mean": 0.9537678516288406
+    },
+    "XGBoost": {
+      "macro_F1_mean": 0.7037815237202592,
+      "macro_F1_std": 0.17414388239407255,
+      "recall_pos_mean": 0.513888888888889,
+      "recall_pos_std": 0.3133476159077355,
+      "recall_neg_mean": 0.939703149552504,
+      "roc_auc_mean": 0.8734553984195303,
+      "accuracy_mean": 0.9168061023622048
+    },
+    "LightGBM": {
+      "macro_F1_mean": 0.7116367323592885,
+      "macro_F1_std": 0.18523448224140604,
+      "recall_pos_mean": 0.4416666666666666,
+      "recall_pos_std": 0.3836954811073779,
+      "recall_neg_mean": 0.9798739495798319,
+      "roc_auc_mean": 0.8927615090751747,
+      "accuracy_mean": 0.9513779527559055
+    },
+    "LogReg": {
+      "macro_F1_mean": 0.7680213792534759,
+      "macro_F1_std": 0.15773122559332878,
+      "recall_pos_mean": 0.6583333333333333,
+      "recall_pos_std": 0.3684615161572357,
+      "recall_neg_mean": 0.9597605383616861,
+      "roc_auc_mean": 0.9413105343763523,
+      "accuracy_mean": 0.9435900590551182
+    }
+  },
+  "size_regression": {
+    "RF_reg": {
+      "R2_mean": -0.2576457575059579,
+      "R2_std": 0.12529079209922672,
+      "MAE_nm_mean": 132.25690605616077,
+      "MAE_nm_std": 29.260326028501854
+    },
+    "Ridge_reg": {
+      "R2_mean": -0.25322313947990727,
+      "R2_std": 0.11818993824841162,
+      "MAE_nm_mean": 131.16825266253403,
+      "MAE_nm_std": 28.17290484330753
+    }
+  },
+  "confusion_matrices": {
+    "RandomForest": [
+      [
+        729,
+        3
+      ],
+      [
+        27,
+        6
+      ]
+    ],
+    "XGBoost": [
+      [
+        696,
+        36
+      ],
+      [
+        17,
+        16
+      ]
+    ],
+    "LightGBM": [
+      [
+        720,
+        12
+      ],
+      [
+        19,
+        14
+      ]
+    ],
+    "LogReg": [
+      [
+        708,
+        24
+      ],
+      [
+        12,
+        21
+      ]
+    ]
+  }
+}

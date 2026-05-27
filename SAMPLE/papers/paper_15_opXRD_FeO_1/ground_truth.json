@@ -1,0 +1,8 @@
+{
+  "paper_id": "opXRD_FeO_pattern_1",
+  "doi": "10.5281/zenodo.15298026",
+  "expected_phase": "Fe3O4",
+  "expected_alpha_impurity": 0.0,
+  "expected_size_nm": null,
+  "notes": "opXRD (Hollarek/Abel 2025) Fe-O pattern #1. Phase fraction α=0.00 (доля Fe2O3 примеси). Реальный экспериментальный pXRD из 9 lab-консорциума."
+}

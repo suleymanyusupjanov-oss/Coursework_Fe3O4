@@ -1,0 +1,40 @@
+{
+  "level1_burn_detector": {
+    "n_burnt": 235,
+    "n_maghemite_flagged": 456,
+    "maghemite_precision": 0.43859649122807015,
+    "maghemite_recall": 1.0
+  },
+  "level2_autoencoder": {
+    "mean_error_magnetite": 0.0006988612003624439,
+    "mean_error_hematite": 0.013699977658689022,
+    "mean_error_maghemite": 0.00608234666287899,
+    "roc_auc": 1.0,
+    "threshold": 0.0013316577533259988
+  },
+  "level3_cnn": {
+    "best_params": {
+      "n_filters": 29,
+      "kernel_size": 11,
+      "n_dense": 98,
+      "dropout": 0.3,
+      "lr": 0.0009,
+      "best_f1": null
+    },
+    "macro_f1": 0.9539471072317788,
+    "accuracy": 0.9546875,
+    "sanity_checks": {
+      "real_rruff_binary": {
+        "n_predicted_0_or_1": 23,
+        "n_predicted_maghemite": 1,
+        "macro_f1": 1.0,
+        "accuracy": 1.0
+      },
+      "adversarial_synthetic_magnetite": {
+        "magnetite": 86,
+        "hematite": 0,
+        "maghemite": 14
+      }
+    }
+  }
+}

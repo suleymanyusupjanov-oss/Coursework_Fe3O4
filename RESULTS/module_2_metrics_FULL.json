@@ -1,0 +1,74 @@
+{
+  "config": {
+    "feature_mode": "FULL",
+    "use_log_target": true,
+    "n_features_after_preproc": 372,
+    "n_train": 783,
+    "n_test_internal": 196,
+    "n_val_external": 51
+  },
+  "results": {
+    "XGBoost": {
+      "train_R2": 0.9842819384447046,
+      "train_MAE_oe": 23.53689552194856,
+      "train_RMSE_oe": 50.29328773407621,
+      "test_R2": 0.43589976001724084,
+      "test_MAE_oe": 182.62301269998355,
+      "test_RMSE_oe": 317.08883146935165,
+      "val_R2": 0.9329213078357181,
+      "val_MAE_oe": 38.673912984803145,
+      "val_RMSE_oe": 86.50308817143684
+    },
+    "LightGBM": {
+      "train_R2": 0.9984209879714249,
+      "train_MAE_oe": 6.591999417307087,
+      "train_RMSE_oe": 15.940548224278105,
+      "test_R2": 0.4775680678674603,
+      "test_MAE_oe": 176.60850091626182,
+      "test_RMSE_oe": 305.15301152846115,
+      "val_R2": 0.946437252288716,
+      "val_MAE_oe": 26.752298330689854,
+      "val_RMSE_oe": 77.29844238883635
+    },
+    "CatBoost": {
+      "train_R2": 0.8088187466330883,
+      "train_MAE_oe": 93.28358219708606,
+      "train_RMSE_oe": 175.40145294291221,
+      "test_R2": 0.35685350281561157,
+      "test_MAE_oe": 191.07072813893413,
+      "test_RMSE_oe": 338.57723782998914,
+      "val_R2": 0.8294344421496694,
+      "val_MAE_oe": 83.94836314077956,
+      "val_RMSE_oe": 137.9383378079235
+    }
+  },
+  "sanity": {
+    "XGBoost": {
+      "model": "XGBoost",
+      "n_total": 51,
+      "n_below_min_oe": 2,
+      "n_above_max_oe": 0,
+      "min_pred_oe": 0.452695369720459,
+      "max_pred_oe": 1491.9215087890625,
+      "median_pred_oe": 151.22702026367188
+    },
+    "LightGBM": {
+      "model": "LightGBM",
+      "n_total": 51,
+      "n_below_min_oe": 1,
+      "n_above_max_oe": 0,
+      "min_pred_oe": 0.13295696742786323,
+      "max_pred_oe": 1437.390408944838,
+      "median_pred_oe": 130.66801240658603
+    },
+    "CatBoost": {
+      "model": "CatBoost",
+      "n_total": 51,
+      "n_below_min_oe": 1,
+      "n_above_max_oe": 0,
+      "min_pred_oe": 0.6255758301565459,
+      "max_pred_oe": 1230.1380488395166,
+      "median_pred_oe": 141.4870083397895
+    }
+  }
+}

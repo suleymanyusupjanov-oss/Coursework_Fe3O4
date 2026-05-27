@@ -1,0 +1,104 @@
+{
+  "sample_id": "STRESS_Hematite",
+  "timestamp": "2026-05-22T01:54:52",
+  "sample_dir": "C:\\Users\\Admin\\Documents\\Claude\\Projects\\Курсовая Fe₃O₄ ИТМО 2026 (1)\\SAMPLE\\stress_hematite",
+  "input_files_sha256": {
+    "xrd_spectrum.xy": "47ae06dae5930e28e8be13329cbf24002ce86d0368afbf16eaa7cb635a059301",
+    "raman_spectrum.txt": "f1845feff1301f5bf031e159df52443b90efeecf79169bbe6804164b59b766d4"
+  },
+  "model_versions": {
+    "M0": "M0_v1_2026-04-27",
+    "M1": "M1_v1_2026-04-27",
+    "M2_FULL": "M2_v1_2026-04-26",
+    "M2_STRICT": "M2_v1_2026-04-26",
+    "M3": "M3_v2_2026-04-28"
+  },
+  "modules": {
+    "M0": {
+      "module": "M0",
+      "available": false,
+      "prediction": null,
+      "confidence": null,
+      "flags": [],
+      "raw_metrics": {},
+      "error": null,
+      "model_version": null
+    },
+    "M1": {
+      "module": "M1",
+      "available": true,
+      "prediction": "Fe2O3",
+      "confidence": 0.8937895954111912,
+      "flags": [
+        "high_impurity_alpha_gt_0.20"
+      ],
+      "raw_metrics": {
+        "alpha_impurity_Fe2O3": 0.8937895954111912
+      },
+      "error": null,
+      "model_version": "M1_v1_2026-04-27"
+    },
+    "M2": {
+      "module": "M2",
+      "available": false,
+      "prediction": null,
+      "confidence": null,
+      "flags": [],
+      "raw_metrics": {},
+      "error": null,
+      "model_version": null
+    },
+    "M3": {
+      "module": "M3",
+      "available": true,
+      "prediction": "hematite",
+      "confidence": 1.0,
+      "flags": [
+        "M3_burn_detected"
+      ],
+      "raw_metrics": {
+        "burn_detected": true,
+        "burn_reasons": [
+          "гематитовые пики 293/412 cm-1 доминируют"
+        ],
+        "maghemite_signature": false,
+        "peak_intensities": {
+          "I_670": 0.11121440991772465,
+          "I_540": 0.03158002157564204,
+          "I_310": 0.2516626957634133,
+          "I_293": 0.2516626957634133,
+          "I_412": 1.0,
+          "I_1320": 0.0,
+          "I_350": 0.026488932822150448,
+          "I_512": 0.14096039953778985,
+          "I_726": 0.01170824043258381
+        }
+      },
+      "error": null,
+      "model_version": "M3_v2_2026-04-28"
+    }
+  },
+  "verdict": {
+    "verdict": "FAIL",
+    "votes_is_magnetite": {
+      "M1": false,
+      "M3": false
+    },
+    "n_modules_available": 2,
+    "n_yes": 0,
+    "n_no": 2,
+    "hard_fails": [
+      "M1: примесь Fe2O3 = 89.38% > 20%",
+      "M3: классифицировано как hematite с уверенностью 1.00"
+    ],
+    "warnings": [
+      "M1: high_impurity_alpha_gt_0.20",
+      "M3: M3_burn_detected"
+    ]
+  },
+  "recommendations": [
+    "Критическое загрязнение гематитом (alpha > 20%). Рекомендуется повторный синтез с контролем pH (>10) и температуры (180-200°C, не выше).",
+    "Обнаружен лазерный ожог при Раман-измерении. Повторить измерение при мощности лазера < 0.1 мВт и/или с использованием 785 нм вместо 532 нм.",
+    "Образец не прошёл верификацию. Повторный синтез обязателен. См. Hard Fails выше для конкретных причин."
+  ]
+}

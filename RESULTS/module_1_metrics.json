@@ -1,0 +1,40 @@
+{
+  "config": {
+    "n_synthetic": 5000,
+    "two_theta_range": [
+      10.0,
+      80.0
+    ],
+    "n_points": 1400,
+    "wavelength": "CuKa",
+    "cod_ids": {
+      "magnetite": 1010369,
+      "hematite": 9002311
+    }
+  },
+  "stage_1_synthetic": {
+    "syn_test_R2": 0.9825998951469183,
+    "syn_test_MAE": 0.024547858957606892,
+    "syn_test_RMSE": 0.038481390415974155,
+    "syn_test_ROC_AUC_impurity": 0.986958382169634
+  },
+  "stage_2_real": {
+    "_note": "Re-populated 2026-05-22 via CODE/_verify_m1_realdata.py without GBR retraining (используется существующая module_1_gbr_model.pkl). Stage 2 был пустой в предыдущей версии из-за бага save_artifacts при предыдущем full-run.",
+    "RRUFF_zeroshot": {
+      "rruff_R2": 0.7107,
+      "rruff_MAE": 0.2326,
+      "rruff_RMSE": 0.2689,
+      "rruff_ROC_AUC_impurity": 1.0,
+      "n_samples": 8,
+      "comment": "8 RRUFF паттернов (магнетит+гематит, бинарные α=0/1). ROC AUC=1.0 — идеальная классификация наличия примеси на zero-shot transfer."
+    },
+    "opXRD_zeroshot_broad_mode": {
+      "opxrd_R2": -0.339,
+      "opxrd_MAE": 0.4575,
+      "opxrd_RMSE": 0.5669,
+      "opxrd_ROC_AUC_impurity": 0.6667,
+      "n_samples": 5,
+      "comment": "Только 5 Fe-O паттернов из 92552 файлов opXRD (база охватывает все минералы). Отрицательное R² объясняется broad_mode (засчитываются шпинельные ферриты как магнетит-аналоги). Не блокер: показывает honest limitation для Главы 2."
+    }
+  }
+}

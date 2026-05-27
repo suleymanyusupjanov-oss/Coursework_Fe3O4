@@ -1,0 +1,133 @@
+{
+  "config": {
+    "task": "3-class classification of H_eb (Oe)",
+    "thresholds": {
+      "low_max": 50.0,
+      "mid_max": 500.0
+    },
+    "class_names": [
+      "low (<50 Oe)",
+      "mid (50-500)",
+      "high (≥500)"
+    ],
+    "n_train": 979,
+    "n_val": 51,
+    "best_xgb_params": {
+      "n_estimators": 500,
+      "max_depth": 9,
+      "learning_rate": 0.10188133329577423,
+      "subsample": 0.7962491362575973,
+      "colsample_bytree": 0.5123526693065024,
+      "min_child_weight": 5,
+      "reg_alpha": 0.0018675879840826404,
+      "reg_lambda": 5.709803765638017,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "optuna_trials": 30,
+    "optuna_target": "GroupKFold macro-F1"
+  },
+  "class_distribution": {
+    "train": [
+      308,
+      434,
+      237
+    ],
+    "val": [
+      18,
+      23,
+      10
+    ]
+  },
+  "baseline_default": {
+    "XGB": {
+      "random_cv": {
+        "mean": 0.6523891809127416,
+        "std": 0.027329367506404214
+      },
+      "group_cv": {
+        "mean": 0.417399440966775,
+        "std": 0.0859442186194205
+      }
+    },
+    "LGB": {
+      "random_cv": {
+        "mean": 0.6503548103611364,
+        "std": 0.024059138441229463
+      },
+      "group_cv": {
+        "mean": 0.43897174391146604,
+        "std": 0.0616293662453099
+      }
+    },
+    "CatBoost": {
+      "random_cv": {
+        "mean": 0.6595607742646182,
+        "std": 0.035872925924868584
+      },
+      "group_cv": {
+        "mean": 0.4160836054907387,
+        "std": 0.0550883834579644
+      }
+    }
+  },
+  "optuna_best": {
+    "random_cv_F1_mean": 0.648438573685927,
+    "random_cv_F1_std": 0.029446474979246837,
+    "random_cv_folds": [
+      0.6011745798204435,
+      0.6376037172479461,
+      0.6444749485243652,
+      0.6748541067851231,
+      0.6840855160517575
+    ],
+    "group_cv_F1_mean": 0.4419078189312793,
+    "group_cv_F1_std": 0.063870928997673,
+    "group_cv_folds": [
+      0.5415259091154698,
+      0.35664705991272627,
+      0.48282920414050573,
+      0.41524029542511115,
+      0.4132966260625835
+    ]
+  },
+  "stacking": {
+    "random_cv_F1_mean": 0.6578637113266806,
+    "random_cv_F1_std": 0.02204016455499552,
+    "group_cv_F1_mean": 0.4251322740116751,
+    "group_cv_F1_std": 0.060548800340467744
+  },
+  "external_val": {
+    "macro_F1": 0.9492888064316635,
+    "accuracy": 0.9411764705882353,
+    "balanced_accuracy": 0.9444444444444445,
+    "roc_auc_ovr_macro": 0.9951891238123123,
+    "confusion_matrix": [
+      [
+        15,
+        3,
+        0
+      ],
+      [
+        0,
+        23,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ],
+    "note_leakage": "100% составов val есть в train. Метрика in-domain."
+  },
+  "comparison_with_regression_v1": {
+    "regression_random_cv_R2": 0.453,
+    "classification_random_cv_F1": 0.648438573685927,
+    "classification_group_cv_F1": 0.4419078189312793,
+    "classification_val_F1": 0.9492888064316635
+  }
+}

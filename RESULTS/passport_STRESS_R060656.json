@@ -1,0 +1,107 @@
+{
+  "sample_id": "STRESS_R060656",
+  "timestamp": "2026-04-28T13:13:14",
+  "sample_dir": "SAMPLE/stress_R060656",
+  "input_files_sha256": {
+    "synthesis_params.json": "959b4ca5c1d0cfcfd0725efcf096ac4b0a53e0d6374f3962c5ef141832e815da",
+    "xrd_spectrum.xy": "2690a1eb9c9a1dd3c6ae80a767deade615054ae7e5b87576791842a3931ca29d",
+    "vsm_params.json": "5eb01de9cd5cd83ed7ba1bf34a41a1b4b0e5887e61d26aee2e57a5b4a36eea3b",
+    "raman_spectrum.txt": "74008c08dd9cdb3a56549e5261ae70ca924febf821465b111d314d634a7b5a98"
+  },
+  "model_versions": {
+    "M0": "M0_v1_2026-04-27",
+    "M1": "M1_v1_2026-04-27",
+    "M2_FULL": "M2_v1_2026-04-26",
+    "M2_STRICT": "M2_v1_2026-04-26",
+    "M3": "M3_v2_2026-04-28"
+  },
+  "modules": {
+    "M0": {
+      "module": "M0",
+      "available": true,
+      "prediction": "Fe3O4",
+      "confidence": 0.750509021681407,
+      "flags": [],
+      "raw_metrics": {
+        "P_Fe3O4": 0.750509021681407,
+        "P_other": 0.24949097831859324
+      },
+      "error": null,
+      "model_version": "M0_v1_2026-04-27"
+    },
+    "M1": {
+      "module": "M1",
+      "available": true,
+      "prediction": "Fe3O4",
+      "confidence": 0.9059350726456309,
+      "flags": [
+        "trace_impurity_0.05_to_0.20"
+      ],
+      "raw_metrics": {
+        "alpha_impurity_Fe2O3": 0.09406492735436908
+      },
+      "error": null,
+      "model_version": "M1_v1_2026-04-27"
+    },
+    "M2": {
+      "module": "M2",
+      "available": true,
+      "prediction": "Fe3O4_with_FM_AFM_interface",
+      "confidence": 0.85,
+      "flags": [],
+      "raw_metrics": {
+        "H_eb_oe": 1491.9215087890625,
+        "H_eb_mt": 149.19215087890626
+      },
+      "error": null,
+      "model_version": "M2_v1_2026-04-26"
+    },
+    "M3": {
+      "module": "M3",
+      "available": true,
+      "prediction": "magnetite",
+      "confidence": 0.5,
+      "flags": [
+        "M3_rule_based_only_no_cnn"
+      ],
+      "raw_metrics": {
+        "burn_detected": false,
+        "burn_reasons": [],
+        "maghemite_signature": false,
+        "peak_intensities": {
+          "I_670": 1.0,
+          "I_540": 0.10133644273608948,
+          "I_310": 0.20847207513628832,
+          "I_293": 0.20847207513628832,
+          "I_412": 0.024816146170872508,
+          "I_1320": 0.0,
+          "I_350": 0.08384820700615239,
+          "I_512": 0.09463864761427876,
+          "I_726": 0.120637380311734
+        }
+      },
+      "error": null,
+      "model_version": "M3_v2_2026-04-28"
+    }
+  },
+  "verdict": {
+    "verdict": "PASS",
+    "votes_is_magnetite": {
+      "M0": true,
+      "M1": true,
+      "M2": true,
+      "M3": true
+    },
+    "n_modules_available": 4,
+    "n_yes": 4,
+    "n_no": 0,
+    "hard_fails": [],
+    "warnings": [
+      "M1: trace_impurity_0.05_to_0.20",
+      "M3: M3_rule_based_only_no_cnn"
+    ]
+  },
+  "recommendations": [
+    "Обнаружена следовая примесь гематита (5-20%). pH следует поднять > 10 для подавления гематита при синтезе."
+  ]
+}

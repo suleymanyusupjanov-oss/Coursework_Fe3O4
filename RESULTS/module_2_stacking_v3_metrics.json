@@ -1,0 +1,81 @@
+{
+  "config": {
+    "approach": "CatBoost native + Stacking (XGB+LGB+CB → meta-LogReg)",
+    "feature_mode": "STRICT",
+    "interaction_features": [
+      "b_ratio_core_shell",
+      "T_over_Tc",
+      "alpha_sum",
+      "av_sphericity",
+      "electroneg_b_interaction"
+    ],
+    "n_train": 979,
+    "n_val": 51
+  },
+  "baseline_comparison": {
+    "v1_regression_random_cv_R2": 0.453,
+    "v2_classifier_xgb_optuna_random_cv_F1": 0.648,
+    "v2_classifier_xgb_optuna_group_cv_F1": 0.442,
+    "v3_catboost_native_random_cv_F1": 0.6334570068204097,
+    "v3_catboost_native_group_cv_F1": 0.39307325798935466,
+    "v3_stacking_random_cv_F1": 0.6567181377995623,
+    "v3_stacking_group_cv_F1": 0.3932413980695609
+  },
+  "external_val_v3": {
+    "macro_F1": 0.9665032679738562,
+    "accuracy": 0.9607843137254902,
+    "balanced_accuracy": 0.9629629629629629,
+    "confusion_matrix": [
+      [
+        16,
+        2,
+        0
+      ],
+      [
+        0,
+        23,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ],
+    "note": "100% составов val есть в train — in-domain memorization"
+  },
+  "details": {
+    "catboost_native": {
+      "random_folds": [
+        0.5984160812481911,
+        0.6172838588405213,
+        0.5968409095541732,
+        0.6729649435531789,
+        0.6817792409059843
+      ],
+      "group_folds": [
+        0.45313141469573565,
+        0.3854098717112415,
+        0.3920686547916172,
+        0.3479487957176957,
+        0.38680755303048314
+      ]
+    },
+    "stacking": {
+      "random_folds": [
+        0.6077569503771826,
+        0.6621758696899147,
+        0.6438159631753603,
+        0.6817297814730168,
+        0.688112124282337
+      ],
+      "group_folds": [
+        0.4365659498481748,
+        0.3348108446792657,
+        0.4019672345382485,
+        0.4139512845517705,
+        0.37891167673034465
+      ]
+    }
+  }
+}

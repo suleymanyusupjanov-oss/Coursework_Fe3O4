@@ -1,0 +1,8 @@
+{
+  "paper_id": "synthetic_alpha_0.90",
+  "doi": "synthetic_via_pymatgen_CIF",
+  "expected_phase": "Fe2O3",
+  "expected_alpha_impurity": 0.9,
+  "expected_size_nm": null,
+  "notes": "Synthetic XRD сгенерирован из CIF магнетита (COD 1010369) и гематита (COD 9002311) через pymatgen.XRDCalculator с долей гематитовой примеси α=0.90. Physics-informed augmentation: Caglioti PV broadening + Gaussian baseline + Poisson noise. BENCHMARK: используется для оценки чувствительности M1 к примеси."
+}

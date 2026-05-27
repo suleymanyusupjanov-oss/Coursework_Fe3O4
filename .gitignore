@@ -1,0 +1,58 @@
+# =============================================================
+# Whitelist approach: only code + trained models + validation data
+# =============================================================
+
+# --- Coursework manuscript and drafts (NOT part of the dev repo) ---
+Литобзор/
+LITERATURE/
+Курсовая_Юсупжанов_итог.docx
+Обзор литературы.docx
+Литературный_обзор_моя_тема.docx
+!Шаблон_оформления_курсовой_с_примерами.docx
+Вчина_Полина_Дмитриевна_*.docx
+*.docx
+
+# --- External lecture PDFs ---
+*.pdf
+ChemLOCA_Lecture_*.pdf
+
+# --- Large raw data (sources referenced in code/README via DOI/URL) ---
+DATA/
+Iron_oxide_synthesis_dataset.xlsx
+*.xlsx
+
+# --- Project meta / Claude infrastructure (not source-of-truth) ---
+.swarm/
+.ruflo/
+.hive-mind/
+.claude-flow/
+_extracts/
+CLAUDE.md
+CLAUDE.md.*
+START_HERE.md
+HANDOFF_*.md
+Fe3O4_Transfer_Document*.md
+ruvector.db
+bash.exe.stackdump
+
+# --- Python build artefacts ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+**/__pycache__/
+
+# --- Training noise / logs ---
+catboost_info/
+CODE/catboost_info/
+RESULTS/_chemloca_dump.txt
+RESULTS/_verify_m1_output.txt
+
+# --- Office lock files ---
+~$*
+
+# --- OS ---
+Thumbs.db
+.DS_Store

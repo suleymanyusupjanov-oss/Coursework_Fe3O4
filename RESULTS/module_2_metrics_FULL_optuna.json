@@ -1,0 +1,123 @@
+{
+  "config": {
+    "feature_mode": "FULL",
+    "use_log_target": true,
+    "n_train": 979,
+    "n_val_external": 51,
+    "tuning": "Optuna 40 trials per model (CODE/_tune_m2_optuna.py)",
+    "best_xgb_params": {
+      "n_estimators": 1400,
+      "max_depth": 10,
+      "learning_rate": 0.0162,
+      "subsample": 0.5425,
+      "colsample_bytree": 0.7221,
+      "min_child_weight": 7,
+      "reg_alpha": 0.1358,
+      "reg_lambda": 0.1031,
+      "gamma": 0.0033,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist",
+      "objective": "reg:squarederror"
+    },
+    "best_lgb_params": {
+      "n_estimators": 600,
+      "num_leaves": 129,
+      "learning_rate": 0.0361,
+      "subsample": 0.8105,
+      "colsample_bytree": 0.9451,
+      "min_child_samples": 20,
+      "reg_alpha": 0.1326,
+      "reg_lambda": 1.6745,
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbose": -1
+    }
+  },
+  "honest_metrics": {
+    "_methodology_note": "ОСНОВНАЯ метрика для отчёта — Random 5-fold CV (показывает реальный test_R² на random hold-out при N=979). GroupKFold by formula — более строгая оценка обобщения на НОВЫЕ материальные системы. val_R² на validation_dataset.csv — НЕ external validation: 100% составов val содержатся в train, это in-domain memorization test. Сохранён для сравнения с Kapranova 2025 (R²=0.74-0.75 — тот же leaky setup).",
+    "random_5fold_cv": {
+      "XGBoost_optuna": {
+        "R2_mean": 0.45333010780302685,
+        "R2_std": 0.05447141206664184,
+        "MAE_oe_mean": 163.46427596249194,
+        "MAE_oe_std": 8.944629462066409,
+        "RMSE_oe_mean": 298.2809263469554,
+        "RMSE_oe_std": 16.62114602030793,
+        "fold_R2": [
+          0.45045335085030447,
+          0.4468351288006579,
+          0.3572710044918026,
+          0.5059211958092119,
+          0.5061698590631574
+        ]
+      },
+      "LightGBM_optuna": {
+        "R2_mean": 0.4522936712998595,
+        "R2_std": 0.05030381739587499,
+        "MAE_oe_mean": 166.106234399396,
+        "MAE_oe_std": 6.318071436109568,
+        "RMSE_oe_mean": 298.66470636894365,
+        "RMSE_oe_std": 16.886809205901677,
+        "fold_R2": [
+          0.49637275101385925,
+          0.4131753537077075,
+          0.37244828159579657,
+          0.4896306231982981,
+          0.48984134698363613
+        ]
+      }
+    },
+    "groupkfold_by_formula_5fold": {
+      "XGBoost_optuna": {
+        "R2_mean": 0.20820866089702203,
+        "R2_std": 0.06203375631516665,
+        "MAE_oe_mean": 218.55108809092903,
+        "MAE_oe_std": 13.542840375270751,
+        "RMSE_oe_mean": 359.2651817107511,
+        "RMSE_oe_std": 22.575897477886517,
+        "fold_R2": [
+          0.22947190369394754,
+          0.2925185177728591,
+          0.16973653055191373,
+          0.11161342111218642,
+          0.2377029313542035
+        ]
+      },
+      "LightGBM_optuna": {
+        "R2_mean": 0.21316293502464853,
+        "R2_std": 0.08472367593062756,
+        "MAE_oe_mean": 219.69119972499522,
+        "MAE_oe_std": 17.165586756632962,
+        "RMSE_oe_mean": 357.6921705959808,
+        "RMSE_oe_std": 23.572419340461895,
+        "fold_R2": [
+          0.3372790465657409,
+          0.25328381514642473,
+          0.2390468588314728,
+          0.10994608749380108,
+          0.12625886708580303
+        ]
+      }
+    },
+    "external_val_LEAKY": {
+      "XGBoost_optuna": {
+        "val_R2": 0.9798658184991367,
+        "val_MAE_oe": 23.420498925725152,
+        "warning": "100% составов val есть в train — это NOT external validation"
+      }
+    }
+  },
+  "comparison_with_baseline": {
+    "baseline_random_cv_R2": 0.447,
+    "optuna_random_cv_R2": 0.45333010780302685,
+    "delta": 0.006330107803026841,
+    "verdict": "Optuna 40 trials прибавил +0.006 к baseline. Это лимит данных (980 строк × 200 уникальных составов = 4.9 на состав), не лимит модели. Дальнейший рост требует расширения датасета."
+  },
+  "kapranova_2025_reference": {
+    "their_reported_R2": "0.74-0.75",
+    "their_methodology": "tested on validation_dataset.csv с тем же leakage",
+    "our_honest_random_cv": 0.45333010780302685,
+    "our_honest_group_cv": 0.20820866089702203
+  }
+}
